@@ -390,15 +390,19 @@ function keyRows(s, o) {
     const items = [page === "letters" ? fn("123", "numbers", 0.125) : fn("ABC", "letters", 0.125)];
     if (o.globe) items.push(fn("", "globe", 0.125, "globe"));
     items.push(fn("", "emoji", 0.125, "face"));
-    items.push({ kind: "c", label: "space", id: "space", w: "dyn", small: true });
+    // The space bar shows the language being typed (KeyboardLanguage.layout).
+    items.push({ kind: "c", label: s.lang === "si" ? "සිංහල" : "English", id: "space", w: "dyn", small: true });
     if (page === "letters") items.push({ kind: "f", label: ".", out: ".", period: true, hint: "?!,", w: { p: 0.1 } });
     const send = isAsking(s);
-    items.push({ kind: send ? "e" : "f", label: send ? "send" : "return", id: "return", w: { p: page === "letters" ? 0.2 : 0.25 } });
+    items.push({ kind: send ? "e" : "f", label: send ? "send" : s.lang === "si" ? "⏎" : "return", id: "return", w: { p: page === "letters" ? 0.2 : 0.25 } });
     return items;
   };
   const back = p => fn("", "backspace", p, "delete");
-  if (page === "numbers") return [chars("1234567890"), chars('-/:;()$&@"'), [fn("#+=", "symbols", 0.13), sp(), ...chars(".,?!'", 0.135), sp(), back(0.13)], bottom()];
-  if (page === "symbols") return [chars("[]{}#%^*+="), chars("_\\|~<>€£¥•"), [fn("123", "numbers", 0.13), sp(), ...chars(".,?!'", 0.135), sp(), back(0.13)], bottom()];
+  // The language's currency on the numbers page; the symbols page has the three of $ € £ ¥
+  // it doesn't (CustomKeyboardLayouts).
+  const currency = s.lang === "si" ? "රු" : "$", key1 = c => ({ kind: "c", label: c, out: c, w: { p: 0.1 } });
+  if (page === "numbers") return [chars("1234567890"), [...chars("-/:;()"), key1(currency), ...chars('&@"')], [fn("#+=", "symbols", 0.13), sp(), ...chars(".,?!'", 0.135), sp(), back(0.13)], bottom()];
+  if (page === "symbols") return [chars("[]{}#%^*+="), chars("_\\|~<>" + ["$", "€", "£", "¥"].filter(c => c !== currency).slice(0, 3).join("") + "•"), [fn("123", "numbers", 0.13), sp(), ...chars(".,?!'", 0.135), sp(), back(0.13)], bottom()];
   const up = s.shift !== "off";
   const letters = row => [...row].map(ch => { const out = up ? ch.toUpperCase() : ch; return { kind: "c", label: out, out, w: { p: 0.1 }, hint: s.lang === "si" ? SI[out] : undefined }; });
   const shift = { kind: s.shift === "off" ? "f" : "fa", id: "shift", icon: { off: "shift", once: "shiftfill", locked: "capslock" }[s.shift], w: { p: 0.13 } };

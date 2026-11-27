@@ -259,16 +259,7 @@ const styles = [
   { name: 'Concise', color: '#FFCC00' },
   { name: 'Family', color: '#34C759' }
 ];
-const providers = [
-  'TyPal AI',
-  'OpenAI',
-  'Anthropic',
-  'Google',
-  'OpenRouter',
-  'Mistral',
-  'Groq',
-  'xAI'
-];
+const providers = ['TyPal AI', 'Anthropic', 'Google'];
 
 const Tile: React.FC<{
   className?: string;

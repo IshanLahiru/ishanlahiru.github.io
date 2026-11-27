@@ -417,7 +417,7 @@ const questions = [
   {
     question: 'Do I need my own AI key?',
     answer:
-      'No. TyPal AI needs no key. If you have one from OpenRouter, OpenAI, Anthropic, Google, Mistral, Groq or xAI, you can use that instead.'
+      'No. TyPal AI needs no key. If you have one from Anthropic or Google, you can use that instead.'
   },
   {
     question: 'When is it out?',

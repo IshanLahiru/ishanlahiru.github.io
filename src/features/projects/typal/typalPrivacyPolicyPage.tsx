@@ -60,9 +60,9 @@ const TypalPrivacyPolicyPage: React.FC = () => {
       <UL
         items={[
           <>
-            <strong>Your own AI key:</strong> directly from your iPhone to that provider
-            (OpenRouter, OpenAI, Anthropic, Google, Mistral, Groq or xAI), under your account with
-            them. Their privacy policy applies to what they receive.
+            <strong>Your own AI key:</strong> directly from your iPhone to that provider (Anthropic
+            or Google), under your account with them. Their privacy policy applies to what they
+            receive.
           </>,
           <>
             <strong>TyPal AI:</strong> to TyPal's server, which runs on Cloudflare, together with
