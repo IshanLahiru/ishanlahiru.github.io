@@ -24,6 +24,8 @@ const footerLinks = [
 ];
 
 const APP_STORE_URL = 'https://apps.apple.com/lk/app/therav%C4%81da-chants/id6806461385';
+const GOOGLE_PLAY_URL =
+  'https://play.google.com/store/apps/details?id=io.github.ishanlahiru.theravadachants&pcampaignid=web_share';
 
 const TheravadaChantsPage: React.FC = () => {
   const location = useLocation();
@@ -94,9 +96,9 @@ const TheravadaChantsPage: React.FC = () => {
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
               Live on the App Store
             </span>
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-700">
-              <span className="h-1.5 w-1.5 rounded-full bg-amber-600" />
-              Testing on Google Play
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
+              Live on Google Play
             </span>
           </div>
 
@@ -112,13 +114,17 @@ const TheravadaChantsPage: React.FC = () => {
                 <span className="block text-base font-semibold">App Store</span>
               </span>
             </a>
-            <div className="inline-flex items-center gap-3 rounded-xl border border-dashed border-[#2B2118]/20 px-5 py-3 text-[#8B7F6E]">
+            <a
+              href={GOOGLE_PLAY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 rounded-xl bg-[#2B2118] px-5 py-3 text-white shadow-sm transition-transform duration-150 hover:-translate-y-0.5">
               <FontAwesomeIcon icon={faGooglePlay} className="h-5 w-5" />
               <span className="text-left leading-tight">
-                <span className="block text-[10px] font-medium">Coming soon to</span>
+                <span className="block text-[10px] font-medium text-white/70">Get it on</span>
                 <span className="block text-base font-semibold">Google Play</span>
               </span>
-            </div>
+            </a>
           </div>
         </div>
       </section>

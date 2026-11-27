@@ -29,6 +29,7 @@ export type Project = {
   link?: string;
   logo?: string;
   appStoreUrl?: string;
+  googlePlayUrl?: string;
 };
 
 export const projects: Project[] = [
@@ -38,14 +39,16 @@ export const projects: Project[] = [
     category: 'Mobile App',
     badges: [
       { label: 'Live on App Store', status: 'live' },
-      { label: 'Testing on Google Play', status: 'testing' }
+      { label: 'Live on Google Play', status: 'live' }
     ],
     description:
       'A Pali chanting companion — chants with English translations, precept-level reading lists, a guided ceremony walkthrough, and a Pali pronunciation guide.',
     techStack: ['Flutter', 'Firebase', 'RevenueCat'],
     internalLink: '/projects/theravada-chants',
     logo: '/projects/theravada-chants/icon.png',
-    appStoreUrl: 'https://apps.apple.com/lk/app/therav%C4%81da-chants/id6806461385'
+    appStoreUrl: 'https://apps.apple.com/lk/app/therav%C4%81da-chants/id6806461385',
+    googlePlayUrl:
+      'https://play.google.com/store/apps/details?id=io.github.ishanlahiru.theravadachants&pcampaignid=web_share'
   },
   {
     id: 3,

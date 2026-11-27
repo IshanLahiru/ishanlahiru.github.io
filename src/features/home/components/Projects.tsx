@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faApple } from '@fortawesome/free-brands-svg-icons';
+import { faApple, faGooglePlay } from '@fortawesome/free-brands-svg-icons';
 import Reveal from '@core/design-system/Reveal';
 import { projects, type Project, type ProjectStatus } from '../data';
 
@@ -29,6 +29,7 @@ const ProjectRow: React.FC<Project & { index: number }> = ({
   link,
   logo,
   appStoreUrl,
+  googlePlayUrl,
   index
 }) => {
   const CardInner = (
@@ -78,15 +79,29 @@ const ProjectRow: React.FC<Project & { index: number }> = ({
         </a>
       )}
 
-      {appStoreUrl && (
-        <a
-          href={appStoreUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="ml-[5.75rem] mt-3 inline-flex w-fit items-center gap-1.5 rounded-full border border-white/15 px-3 py-1 text-xs font-medium text-slate-300 transition-colors hover:border-orange-500/60 hover:text-white sm:ml-[8.5rem]">
-          <FontAwesomeIcon icon={faApple} className="h-3.5 w-3.5" />
-          View on the App Store
-        </a>
+      {(appStoreUrl || googlePlayUrl) && (
+        <div className="ml-[5.75rem] mt-3 flex flex-wrap items-center gap-2 sm:ml-[8.5rem]">
+          {appStoreUrl && (
+            <a
+              href={appStoreUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/15 px-3 py-1 text-xs font-medium text-slate-300 transition-colors hover:border-orange-500/60 hover:text-white">
+              <FontAwesomeIcon icon={faApple} className="h-3.5 w-3.5" />
+              View on the App Store
+            </a>
+          )}
+          {googlePlayUrl && (
+            <a
+              href={googlePlayUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/15 px-3 py-1 text-xs font-medium text-slate-300 transition-colors hover:border-orange-500/60 hover:text-white">
+              <FontAwesomeIcon icon={faGooglePlay} className="h-3.5 w-3.5" />
+              View on Google Play
+            </a>
+          )}
+        </div>
       )}
     </div>
   );
